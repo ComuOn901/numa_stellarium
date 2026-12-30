@@ -5532,7 +5532,7 @@ void AstroCalcDialog::populatePlanetList()
 	QComboBox* planetList = ui->object1ComboBox;
 	QList<PlanetP> planets = solarSystem->getAllPlanets();
 	const PlanetP &currentPlanet=core->getCurrentPlanet();
-	const QString cpName = currentPlanet->getEnglishName();
+	const PlanetID cpID=currentPlanet->getPlanetID();
 
 	// Save the current selection to be restored later
 	planetList->blockSignals(true);
@@ -5544,11 +5544,11 @@ void AstroCalcDialog::populatePlanetList()
 	for (const auto& planet : planets)
 	{
 		// major planets and the Sun
-		if ((planet->getPlanetType() == Planet::isPlanet || planet->getPlanetType() == Planet::isStar) && planet->getEnglishName() != cpName)
+		if ((planet->getPlanetType() == Planet::isPlanet || planet->getPlanetType() == Planet::isStar) && planet->getPlanetID() != cpID)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 
 		// moons of the current planet
-		if (planet->getPlanetType() == Planet::isMoon && planet->getEnglishName() != cpName && planet->getParent() == currentPlanet)
+		if (planet->getPlanetType() == Planet::isMoon && planet->getPlanetID() != cpID && planet->getParent() == currentPlanet)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 	}
 	// special case: selected dwarf and minor planets
@@ -5556,7 +5556,7 @@ void AstroCalcDialog::populatePlanetList()
 	planets = getSelectedMinorPlanets();
 	for (const auto& planet : std::as_const(planets))
 	{
-		if (!planet.isNull() && planet->getEnglishName()!=cpName)
+		if (!planet.isNull() && planet->getPlanetID()!=cpID)
 			planetList->addItem(planet->getNameI18n(), planet->getEnglishName());
 	}
 	// Restore the selection

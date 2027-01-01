@@ -590,6 +590,9 @@ MACRO(ADD_PLUGIN NAME DEFAULT)
      SET(STELLARIUM_PLUGINS ${STELLARIUM_PLUGINS} ${NAME})
 ENDMACRO()
 
+#### NUMA plugins ####
+ADD_PLUGIN(NUMASiderealSnapshot 0)
+
 #### demo plugins ####
 ADD_PLUGIN(HelloStelModule 0)
 ADD_PLUGIN(SimpleDrawLine 0)

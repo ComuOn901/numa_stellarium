@@ -9,6 +9,7 @@ add_executable(testNUMASiderealSnapshot
 target_link_libraries(testNUMASiderealSnapshot
     Qt${QT_VERSION_MAJOR}::Test
     NUMASiderealSnapshot-static
+    stelMain
 )
 add_test(testNUMASiderealSnapshot testNUMASiderealSnapshot)
 set_target_properties(testNUMASiderealSnapshot PROPERTIES

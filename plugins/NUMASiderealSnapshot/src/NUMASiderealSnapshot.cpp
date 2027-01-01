@@ -1,5 +1,7 @@
 #include "NUMASiderealSnapshot.hpp"
 
+#include <cmath>
+
 #include <QJsonArray>
 #include <QJsonValue>
 
